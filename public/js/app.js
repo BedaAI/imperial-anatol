@@ -111,7 +111,7 @@ nav.innerHTML = PAGES.map(([k, n]) => `<a href="#${k}">${n}</a>`).join("");
 /** Loads content from the server, or the starting content when there is no server (a preview). */
 export async function load() {
   const res = await fetch("api/content").catch(() => null);
-  state.live = !!res && (res.headers.get("content-type") || "").includes("json");
+  state.live = !!res && res.status !== 404 && (res.headers.get("content-type") || "").includes("json");
   if (state.live && !res.ok) throw new Error("server");
   state.data = await (state.live ? res : await fetch("data/seed.json")).json();
 }
