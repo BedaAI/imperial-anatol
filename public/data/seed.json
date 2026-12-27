@@ -7,7 +7,7 @@
   "status": "Opening soon",
   "version": "",
   "discord": "",
-  "join": "The new season has not opened yet. When it does, add this address to your Minecraft server list, join, and ask for the Emperor or the Grand Vizier in chat."
+  "join": "The new season has not opened yet. When it does, add this address to your Minecraft server list, join, and ask the Emperor or the Grand Vizier for an invitation. Citizenship is by invitation only."
  },
  "offices": [
   {
@@ -16,7 +16,7 @@
    "style": "Padishah",
    "username": "BedaZ",
    "seat": "Constantinople, the capital",
-   "duties": "Holds the final say on wars, alliances and major expansions.",
+   "duties": "Decides on wars, alliances and major expansions, and always has the last word on war.",
    "proposed": false
   },
   {
@@ -34,7 +34,7 @@
    "style": "Defterdar",
    "username": "",
    "seat": "The Trade District",
-   "duties": "Manages the economy, the chest shops of Constantinople and the farms that pay for taxes and upkeep.",
+   "duties": "Manages the economy, the chest shops of Constantinople and the farms that pay for the Empire's upkeep.",
    "proposed": false
   },
   {
@@ -71,7 +71,7 @@
    "title": "Emperor",
    "style": "Padishah",
    "who": "One seat, for the ruler of Anatol",
-   "duties": "Final authority over war, alliances and expansion.",
+   "duties": "Decides on war, alliances and expansion, with the last word on war.",
    "appointed": "The throne",
    "proposed": false
   },
@@ -88,8 +88,8 @@
    "level": 3,
    "title": "Imperial Council",
    "style": "Divan",
-   "who": "The Lord Treasurer, Imperial Architect and Warden of the Strait, with an Envoy proposed",
-   "duties": "Each member runs one branch of the state.",
+   "who": "The Grand Vizier, Lord Treasurer, Imperial Architect and Warden of the Strait, with an Envoy proposed",
+   "duties": "Runs the branches of the state. Can overrule the Emperor if all agree, but never on war.",
    "appointed": "The Emperor",
    "proposed": false
   },
@@ -152,17 +152,17 @@
    "title": "Citizen",
    "style": "Vatandaş",
    "who": "Every full member of the nation",
-   "duties": "Owns a plot, follows the law and enjoys the Empire's protection.",
-   "appointed": "The Grand Vizier",
+   "duties": "Owns a plot, pays no taxes and votes on changes to the constitution.",
+   "appointed": "The Emperor or Grand Vizier, by invitation",
    "proposed": true
   },
   {
    "level": 9,
    "title": "Newcomer",
    "style": "Misafir",
-   "who": "Players who have just arrived",
-   "duties": "Settles in and learns the laws before becoming a citizen.",
-   "appointed": "Joins freely",
+   "who": "Players who hold an invitation",
+   "duties": "Settles in and learns the laws before accepting citizenship.",
+   "appointed": "The Emperor or Grand Vizier",
    "proposed": true
   }
  ],
@@ -173,9 +173,14 @@
    "body": "The nation is named **Imperial Anatol**. Its capital is Constantinople.\n\nIts banner is a gold star of four points on a black field."
   },
   {
+   "title": "The State",
+   "settled": true,
+   "body": "Imperial Anatol is a monarchy advised by a council. The Emperor rules, the Council advises and can restrain the Emperor, and the citizens approve any change to this constitution."
+  },
+  {
    "title": "The Emperor",
    "settled": true,
-   "body": "The Emperor is the head of the nation and holds the final say on:\n\n- wars\n- alliances\n- major expansions"
+   "body": "The Emperor is the head of the nation and decides on wars, alliances and major expansions.\n\nThe Emperor's word on war is final. Any other decision stands unless the Council overrules it under Article 5."
   },
   {
    "title": "The Grand Vizier",
@@ -185,47 +190,47 @@
   {
    "title": "The Imperial Council",
    "settled": true,
-   "body": "Three officers sit on the Council beneath the Grand Vizier:\n\n- **The Lord Treasurer** manages the economy, the shops and the farms that fund taxes and upkeep.\n- **The Imperial Architect** designs the walls, harbour, palace and highways.\n- **The Warden of the Strait** commands defence, scouting and the protection of claims."
-  },
-  {
-   "title": "Ideology and the state",
-   "settled": false,
-   "body": "How the Empire describes itself, and how much power is shared with the Council."
+   "body": "The Emperor appoints the Council. Its members are the Grand Vizier and three officers:\n\n- **The Lord Treasurer** manages the economy, the shops and the farms that fund the Empire's upkeep.\n- **The Imperial Architect** designs the walls, harbour, palace and highways.\n- **The Warden of the Strait** commands defence, scouting and the protection of claims.\n\nThe Council may overrule the Emperor only when every member agrees and at least three seats are filled. It may never overrule the Emperor on war."
   },
   {
    "title": "Citizenship",
-   "settled": false,
-   "body": "Who may join, how a newcomer becomes a citizen, and whether citizens may belong to other nations."
+   "settled": true,
+   "body": "Citizenship is by invitation only. The Emperor or the Grand Vizier gives the invitation, and a player becomes a citizen by accepting it."
   },
   {
-   "title": "Rights and duties",
-   "settled": false,
-   "body": "What every citizen is promised, and what the Empire expects in return."
+   "title": "Rights and Duties",
+   "settled": true,
+   "body": "Every citizen has the right to:\n\n- own a plot\n- live free of taxes\n- receive a trial before being exiled for betrayal\n- vote on changes to this constitution\n\nEvery citizen has the duty to:\n\n- respect the property and builds of others\n- keep the Empire's plans and defences secret\n- give notice before a long absence"
   },
   {
-   "title": "Land and property",
-   "settled": false,
-   "body": "Who owns plots, how they are granted, and what happens when an owner goes inactive."
+   "title": "Land and Property",
+   "settled": true,
+   "body": "Citizens own their plots and may build on them freely. The Crown may reclaim a plot when it is needed for the Empire or when its owner is exiled.\n\nA plot also returns to the Crown when its owner has been inactive for 30 days without giving notice."
   },
   {
-   "title": "Taxes and the treasury",
-   "settled": false,
-   "body": "What citizens pay, and how the Empire's money is spent."
+   "title": "The Treasury",
+   "settled": true,
+   "body": "The Empire takes no taxes from its citizens. Upkeep and public works are paid for by the Empire's farms and shops, and by gifts given freely.\n\nThe Lord Treasurer keeps the treasury and answers to the Emperor for it."
   },
   {
-   "title": "Law and punishment",
-   "settled": false,
-   "body": "How theft, griefing, betrayal and other crimes are judged."
+   "title": "Law and Justice",
+   "settled": true,
+   "body": "The law of the Empire is light. Small disputes are settled by talking, and punishment is kept for real harm.\n\n- **Theft and griefing:** the offender repays or repairs the damage. An offender who does it again is exiled.\n- **Betrayal and spying:** the accused is given a trial and, if found guilty, exiled.\n\nTrials are heard by a Judge, or by the Emperor when no Judge has been appointed."
   },
   {
-   "title": "War and peace",
-   "settled": false,
-   "body": "How war is declared, and how prisoners, raids and surrenders are handled."
+   "title": "War and Peace",
+   "settled": true,
+   "body": "Imperial Anatol does not fight wars of conquest. It goes to war only to defend itself and its allies.\n\nOnly the Emperor may declare war or make peace. Every war and treaty is recorded in the War and Treaty Archive."
   },
   {
-   "title": "Succession and amendment",
-   "settled": false,
-   "body": "Who inherits the throne, and how this constitution can be changed."
+   "title": "Succession",
+   "settled": true,
+   "body": "The Emperor names an heir, who takes the throne if the Emperor steps down or leaves for good.\n\nIf no heir has been named, the Grand Vizier rules until the Council chooses a new Emperor."
+  },
+  {
+   "title": "Amendment",
+   "settled": true,
+   "body": "The Emperor may propose a change to this constitution after hearing the Council. The change becomes law when more than half of the citizens who vote approve it."
   }
  ],
  "alliances": [
@@ -296,7 +301,7 @@
    "category": "Announcement",
    "cover": "img/skyline.png",
    "draft": false,
-   "body": "Imperial Anatol now has an official seat of record. Laws, treaties, maps and announcements will be published here.\n\nThe server is resetting for its next season, and the Empire will be founded when it opens. Until then:\n\n- **Council seats are open.** The Grand Vizier, Lord Treasurer, Imperial Architect and Warden of the Strait have yet to be named.\n- **The constitution is being written.** The settled articles can already be read on the Constitution page.\n- **The Empire remains an Observer Nation** in the United Arab Republic."
+   "body": "Imperial Anatol now has an official seat of record. Laws, treaties, maps and announcements will be published here.\n\nThe server is resetting for its next season, and the Empire will be founded when it opens. Until then:\n\n- **Council seats are open.** The Grand Vizier, Lord Treasurer, Imperial Architect and Warden of the Strait have yet to be named.\n- **The constitution is written.** All 13 articles can be read on the Constitution page.\n- **The Empire remains an Observer Nation** in the United Arab Republic."
   }
  ],
  "gallery": [
