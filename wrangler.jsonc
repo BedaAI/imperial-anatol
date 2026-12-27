@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "imperial-anatol",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  // Pages are served from public/. Only these paths run the Worker.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/media/*"] },
+  // One small SQLite database holds all content and uploaded images. Cloudflare creates it on first deploy.
+  "durable_objects": { "bindings": [{ "name": "ARCHIVE", "class_name": "Archive" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Archive"] }]
+}
