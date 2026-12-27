@@ -5,6 +5,7 @@
   "serverName": "Bartol SMP",
   "ip": "play.bartolsmp.net",
   "status": "Opening soon",
+  "editions": "Java and Bedrock",
   "version": "",
   "discord": "",
   "join": "The new season has not opened yet. When it does, add this address to your Minecraft server list, join, and ask the Emperor or the Grand Vizier for an invitation. Citizenship is by invitation only."
@@ -15,8 +16,9 @@
    "title": "Emperor",
    "style": "Padishah",
    "username": "BedaZ",
+   "face": "img/face-BedaZ.png",
    "seat": "Constantinople, the capital",
-   "duties": "Decides on wars, alliances and major expansions, and always has the last word on war.",
+   "duties": "Decides on wars, alliances and major expansions, and chooses the heir to the throne.",
    "proposed": false
   },
   {
@@ -62,7 +64,7 @@
    "username": "",
    "seat": "The foreign office",
    "duties": "Speaks for the Empire abroad, looks after its place in the UAR and keeps the treaty archive.",
-   "proposed": true
+   "proposed": false
   }
  ],
  "ranks": [
@@ -71,7 +73,7 @@
    "title": "Emperor",
    "style": "Padishah",
    "who": "One seat, for the ruler of Anatol",
-   "duties": "Decides on war, alliances and expansion, with the last word on war.",
+   "duties": "Decides on war, alliances and expansion, and chooses the heir.",
    "appointed": "The throne",
    "proposed": false
   },
@@ -88,7 +90,7 @@
    "level": 3,
    "title": "Imperial Council",
    "style": "Divan",
-   "who": "The Grand Vizier, Lord Treasurer, Imperial Architect and Warden of the Strait, with an Envoy proposed",
+   "who": "The Grand Vizier, Lord Treasurer, Imperial Architect, Warden of the Strait and Imperial Envoy",
    "duties": "Runs the branches of the state. Can overrule the Emperor if all agree, but never on war.",
    "appointed": "The Emperor",
    "proposed": false
@@ -100,7 +102,7 @@
    "who": "One for each city outside the capital, such as Ankara and Smyrna",
    "duties": "Runs a city, hands out its plots and answers for its upkeep.",
    "appointed": "The Emperor, on the Grand Vizier's advice",
-   "proposed": true
+   "proposed": false
   },
   {
    "level": 5,
@@ -109,7 +111,7 @@
    "who": "One or more",
    "duties": "Hears disputes over land, theft and griefing.",
    "appointed": "The Emperor",
-   "proposed": true
+   "proposed": false
   },
   {
    "level": 6,
@@ -118,7 +120,7 @@
    "who": "One for each garrison",
    "duties": "Leads the Janissaries under the Warden of the Strait.",
    "appointed": "The Warden of the Strait",
-   "proposed": true
+   "proposed": false
   },
   {
    "level": 6,
@@ -127,7 +129,7 @@
    "who": "One for each trade, such as builders, miners and merchants",
    "duties": "Organises the guild's work and supplies.",
    "appointed": "The Lord Treasurer or Imperial Architect",
-   "proposed": true
+   "proposed": false
   },
   {
    "level": 7,
@@ -136,7 +138,7 @@
    "who": "Citizens who serve in the guard",
    "duties": "Defends the walls, the strait and fellow citizens.",
    "appointed": "The Captain of the Guard",
-   "proposed": true
+   "proposed": false
   },
   {
    "level": 7,
@@ -145,16 +147,16 @@
    "who": "Citizens who practise a trade",
    "duties": "Builds, farms, mines or trades for the Empire.",
    "appointed": "The Guild Master",
-   "proposed": true
+   "proposed": false
   },
   {
    "level": 8,
    "title": "Citizen",
    "style": "Vatandaş",
    "who": "Every full member of the nation",
-   "duties": "Owns a plot, pays no taxes and votes on changes to the constitution.",
+   "duties": "Owns a plot, pays no taxes and can overrule the government by vote.",
    "appointed": "The Emperor or Grand Vizier, by invitation",
-   "proposed": true
+   "proposed": false
   },
   {
    "level": 9,
@@ -163,7 +165,7 @@
    "who": "Players who hold an invitation",
    "duties": "Settles in and learns the laws before accepting citizenship.",
    "appointed": "The Emperor or Grand Vizier",
-   "proposed": true
+   "proposed": false
   }
  ],
  "constitution": [
@@ -175,12 +177,12 @@
   {
    "title": "The State",
    "settled": true,
-   "body": "Imperial Anatol is a monarchy advised by a council. The Emperor rules, the Council advises and can restrain the Emperor, and the citizens approve any change to this constitution."
+   "body": "Imperial Anatol is a monarchy advised by a council. The Emperor rules, the Council advises and can restrain the Emperor, and the citizens can overrule them both by vote."
   },
   {
    "title": "The Emperor",
    "settled": true,
-   "body": "The Emperor is the head of the nation and decides on wars, alliances and major expansions.\n\nThe Emperor's word on war is final. Any other decision stands unless the Council overrules it under Article 5."
+   "body": "The Emperor is the head of the nation and decides on wars, alliances and major expansions.\n\nThe Emperor's decisions stand unless they are overruled by the Council under Article 5 or by the citizens under Article 13."
   },
   {
    "title": "The Grand Vizier",
@@ -190,7 +192,7 @@
   {
    "title": "The Imperial Council",
    "settled": true,
-   "body": "The Emperor appoints the Council. Its members are the Grand Vizier and three officers:\n\n- **The Lord Treasurer** manages the economy, the shops and the farms that fund the Empire's upkeep.\n- **The Imperial Architect** designs the walls, harbour, palace and highways.\n- **The Warden of the Strait** commands defence, scouting and the protection of claims.\n\nThe Council may overrule the Emperor only when every member agrees and at least three seats are filled. It may never overrule the Emperor on war."
+   "body": "The Emperor appoints the Council. Its members are the Grand Vizier and four officers:\n\n- **The Lord Treasurer** manages the economy, the shops and the farms that fund the Empire's upkeep.\n- **The Imperial Architect** designs the walls, harbour, palace and highways.\n- **The Warden of the Strait** commands defence, scouting and the protection of claims.\n- **The Imperial Envoy** speaks for the Empire abroad and keeps the treaty archive.\n\nThe Council may overrule the Emperor only when every member agrees and at least three seats are filled. It may never overrule the Emperor on war."
   },
   {
    "title": "Citizenship",
@@ -200,7 +202,7 @@
   {
    "title": "Rights and Duties",
    "settled": true,
-   "body": "Every citizen has the right to:\n\n- own a plot\n- live free of taxes\n- receive a trial before being exiled for betrayal\n- vote on changes to this constitution\n\nEvery citizen has the duty to:\n\n- respect the property and builds of others\n- keep the Empire's plans and defences secret\n- give notice before a long absence"
+   "body": "Every citizen has the right to:\n\n- own a plot\n- live free of taxes\n- receive a trial before being exiled for betrayal\n- vote to overrule the government\n- vote on changes to this constitution\n\nEvery citizen has the duty to:\n\n- respect the property and builds of others\n- keep the Empire's plans and defences secret\n- give notice before a long absence"
   },
   {
    "title": "Land and Property",
@@ -225,12 +227,12 @@
   {
    "title": "Succession",
    "settled": true,
-   "body": "The Emperor names an heir, who takes the throne if the Emperor steps down or leaves for good.\n\nIf no heir has been named, the Grand Vizier rules until the Council chooses a new Emperor."
+   "body": "The Emperor alone chooses the heir to the throne. The heir becomes Emperor if the Emperor steps down or leaves for good.\n\nNeither the Council nor a vote of the citizens can choose or replace the heir."
   },
   {
-   "title": "Amendment",
+   "title": "Citizen Votes and Amendment",
    "settled": true,
-   "body": "The Emperor may propose a change to this constitution after hearing the Council. The change becomes law when more than half of the citizens who vote approve it."
+   "body": "The citizens may overrule a decision of the Emperor or the Council when at least 60% of the votes cast are against it.\n\nThe Emperor may propose a change to this constitution after hearing the Council. The change becomes law when at least 60% of the votes cast approve it."
   }
  ],
  "alliances": [
@@ -247,7 +249,7 @@
    "leader": "Octane and Agrar",
    "username": "",
    "flag": "img/sy.svg",
-   "relation": "UAR Member",
+   "relation": "Strategic Partner",
    "note": ""
   },
   {
@@ -255,7 +257,7 @@
    "leader": "Tillis",
    "username": "",
    "flag": "img/eg.svg",
-   "relation": "UAR Member",
+   "relation": "Close Ally",
    "note": ""
   },
   {
@@ -263,7 +265,7 @@
    "leader": "lmrafun",
    "username": "",
    "flag": "img/ma.svg",
-   "relation": "UAR Member",
+   "relation": "Close Ally",
    "note": ""
   },
   {
@@ -271,7 +273,7 @@
    "leader": "Saad",
    "username": "",
    "flag": "img/sa.svg",
-   "relation": "UAR Member",
+   "relation": "Strategic Partner",
    "note": ""
   },
   {
@@ -279,7 +281,7 @@
    "leader": "Cistian",
    "username": "",
    "flag": "img/ps.svg",
-   "relation": "UAR Member",
+   "relation": "Close Ally",
    "note": ""
   }
  ],
@@ -301,7 +303,7 @@
    "category": "Announcement",
    "cover": "img/skyline.png",
    "draft": false,
-   "body": "Imperial Anatol now has an official seat of record. Laws, treaties, maps and announcements will be published here.\n\nThe server is resetting for its next season, and the Empire will be founded when it opens. Until then:\n\n- **Council seats are open.** The Grand Vizier, Lord Treasurer, Imperial Architect and Warden of the Strait have yet to be named.\n- **The constitution is written.** All 13 articles can be read on the Constitution page.\n- **The Empire remains an Observer Nation** in the United Arab Republic."
+   "body": "Imperial Anatol now has an official seat of record. Laws, treaties, maps and announcements will be published here.\n\nThe server is resetting for its next season, and the Empire will be founded when it opens. Until then:\n\n- **Council seats are open.** The Grand Vizier, Lord Treasurer, Imperial Architect, Warden of the Strait and Imperial Envoy have yet to be named.\n- **The constitution is written.** All 13 articles can be read on the Constitution page.\n- **The Empire remains an Observer Nation** in the United Arab Republic."
   }
  ],
  "gallery": [

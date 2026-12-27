@@ -9,7 +9,7 @@ const SECTIONS = {
   news: { name: "News", one: "post", fresh: () => ({ id: Date.now().toString(36), date: today(), draft: false }), title: "title", newestFirst: true,
     fields: [F("title", "Headline"), F("date", "Date", "date"), F("category", "Category", "text", { hint: "For example: Announcement, War, Construction" }), F("cover", "Cover picture", "image"), F("body", "Story", "rich", { hint: FORMAT }), F("draft", "Keep as a draft, hidden from visitors", "check")] },
   offices: { name: "Leaders", one: "office", fresh: () => ({ rank: 3 }), title: "title", sub: o => o.username || "Vacant",
-    fields: [F("title", "Title"), F("style", "Ottoman title"), F("username", "Minecraft Java username", "text", { hint: "The face loads from this name. Leave empty if the seat is vacant." }), F("rank", "Rank, where 1 is the Emperor", "number"), F("seat", "Territory"), F("duties", "Duties", "area"), F("proposed", "Mark as proposed", "check")] },
+    fields: [F("title", "Title"), F("style", "Ottoman title"), F("username", "Minecraft username", "text", { hint: "The face loads from a Java username. Leave empty if the seat is vacant." }), F("face", "Face picture", "image", { hint: "Optional. Use this for Bedrock players, or to replace the face that loads." }), F("rank", "Rank, where 1 is the Emperor", "number"), F("seat", "Territory"), F("duties", "Duties", "area"), F("proposed", "Mark as proposed", "check")] },
   ranks: { name: "Hierarchy", one: "rank", fresh: () => ({ level: 9 }), title: "title", sub: o => "Level " + o.level,
     fields: [F("title", "Rank"), F("style", "Ottoman title"), F("level", "Level, where 1 is the top. Ranks on the same level sit side by side", "number"), F("who", "Who holds it"), F("duties", "Duties", "area"), F("appointed", "Chosen by"), F("proposed", "Mark as proposed", "check")] },
   constitution: { name: "Constitution", one: "article", fresh: () => ({ settled: true }), title: "title", sub: o => o.settled ? "Written" : "To be written",
@@ -23,7 +23,7 @@ const SECTIONS = {
   gallery: { name: "Our Capital", one: "picture", fresh: () => ({}), title: "title", sub: o => o.image ? "" : "No picture yet",
     fields: [F("title", "Title"), F("caption", "Caption"), F("image", "Picture", "image")] },
   map: { name: "Map" },
-  site: { name: "Site and server", fields: [F("notice", "Notice bar on the home page", "area", { hint: "Leave empty to hide it." }), F("capital", "Capital"), F("serverName", "Server name"), F("ip", "Server address"), F("status", "Server status"), F("version", "Minecraft version"), F("discord", "Discord invite link"), F("join", "How to join", "area")] }
+  site: { name: "Site and server", fields: [F("notice", "Notice bar on the home page", "area", { hint: "Leave empty to hide it." }), F("capital", "Capital"), F("serverName", "Server name"), F("ip", "Server address"), F("status", "Server status"), F("editions", "Editions"), F("version", "Minecraft version"), F("discord", "Discord invite link"), F("join", "How to join", "area")] }
 };
 
 let root, data, tab = "news", editing = null, note = "", bad = false, map = null, tool = null, picked = null;
@@ -59,10 +59,11 @@ async function upload(file, keep) {
   let blob = file;
   if (!keep && file.type !== "image/gif") {
     const bmp = await createImageBitmap(file), k = Math.min(1, 1920 / Math.max(bmp.width, bmp.height));
+    if (Math.max(bmp.width, bmp.height) <= 512) keep = true; // small pixel art such as faces and flags stays exact
     const c = Object.assign(document.createElement("canvas"), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
     const g = c.getContext("2d"); g.imageSmoothingEnabled = k < 1; g.drawImage(bmp, 0, 0, c.width, c.height);
     const small = await new Promise(r => c.toBlob(r, "image/webp", .88));
-    if (small && small.size < file.size) blob = small;
+    if (!keep && small && small.size < file.size) blob = small;
   }
   if (blob.size > 20 * 1024 * 1024) throw new Error("This image is over 20 MB. Export a smaller area and try again.");
   if (!state.live) { const id = "media/preview-" + crypto.randomUUID(); previewImages.set(id, URL.createObjectURL(blob)); return id; }

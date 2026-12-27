@@ -12,6 +12,7 @@ const newsSorted = d => d.news.filter(n => !n.draft).sort((a, b) => b.date.local
 const name = o => o.username ? esc(o.username) : "Seat vacant";
 const proposed = o => o.proposed ? ' <span class="tag p">Proposed</span>' : "";
 const rel = r => { const [c, t] = RELATIONS[r] || ["#c3c9c8", "#1d1d21"]; return `<span class="rel" style="--c:${c};--t:${t}">${esc(r)}</span>`; };
+const standing = n => { const i = Object.keys(RELATIONS).indexOf(n.relation); return i < 0 ? 99 : i; };
 const cover = n => src(n.cover) ? `<img class="${n.cover.startsWith("img/") ? "px" : ""}" src="${esc(src(n.cover))}" alt="" loading="lazy">` : "";
 
 const views = {
@@ -23,15 +24,15 @@ const views = {
     ${d.site.notice ? `<div class="sample"><p>${esc(d.site.notice)}</p></div>` : ""}
     <section class="band"><div class="wrap two">
       ${top ? `<article class="lead"><a href="#news-${esc(top.id)}" aria-hidden="true" tabindex="-1">${cover(top)}</a><h2><a href="#news-${esc(top.id)}">${esc(top.title)}</a></h2><p class="soft">${date(top.date)}</p><p>${esc(summary(top.body))}</p><a href="#news">All news</a></article>` : `<div><h2>News</h2><p>No announcements yet.</p></div>`}
-      <div>${e ? `<h2>The Emperor</h2>${face(e.username).replace('class="face"', 'class="face" style="width:150px;height:150px;border:6px solid var(--gold)"')}<h3 style="margin-top:14px;font-size:28px">${name(e)}</h3><p>${esc(e.title)} of Anatol. ${esc(e.duties)}</p><a href="#leaders">Meet the government</a>` : ""}</div>
+      <div>${e ? `<h2>The Emperor</h2>${face(e).replace('class="face"', 'class="face" style="width:150px;height:150px;border:6px solid var(--gold)"')}<h3 style="margin-top:14px;font-size:28px">${name(e)}</h3><p>${esc(e.title)} of Anatol. ${esc(e.duties)}</p><a href="#leaders">Meet the government</a>` : ""}</div>
     </div></section>
     <section class="band stone"><div class="wrap"><h2>Offices of the Empire</h2><div class="doors">${PAGES.map(([k, n, t]) => `<a href="#${k}"><b>${n}</b><span>${t}</span></a>`).join("")}</div></div></section>`;
   },
   leaders(d) {
     const e = d.offices.find(o => o.rank === 1), rest = d.offices.filter(o => o !== e).sort((a, b) => a.rank - b.rank);
     return head("Leaders", "The Emperor, the Grand Vizier and the Imperial Council.") +
-      (e ? `<section class="band night"><div class="wrap emperor">${face(e.username)}<div><h2>${name(e)}</h2><h3>${esc(e.title)} of Anatol <span class="style">${esc(e.style)}</span></h3><p style="margin-top:14px">${esc(e.duties)}</p><p class="soft">Seat: ${esc(e.seat)}</p></div></div></section>` : "") +
-      `<section class="band"><div class="wrap"><h2>The Grand Vizier and Council</h2><div class="council">${rest.map(o => `<article>${face(o.username)}<div><h3>${esc(o.title)}${proposed(o)}</h3><p class="style" style="margin:0">${esc(o.style)}</p><p><strong>${name(o)}</strong></p><p>${esc(o.duties)}</p><p class="soft">${esc(o.seat)}</p></div></article>`).join("")}</div></div></section>`;
+      (e ? `<section class="band night"><div class="wrap emperor">${face(e)}<div><h2>${name(e)}</h2><h3>${esc(e.title)} of Anatol <span class="style">${esc(e.style)}</span></h3><p style="margin-top:14px">${esc(e.duties)}</p><p class="soft">Seat: ${esc(e.seat)}</p></div></div></section>` : "") +
+      `<section class="band"><div class="wrap"><h2>The Grand Vizier and Council</h2><div class="council">${rest.map(o => `<article>${face(o)}<div><h3>${esc(o.title)}${proposed(o)}</h3><p class="style" style="margin:0">${esc(o.style)}</p><p><strong>${name(o)}</strong></p><p>${esc(o.duties)}</p><p class="soft">${esc(o.seat)}</p></div></article>`).join("")}</div></div></section>`;
   },
   hierarchy(d) {
     const levels = [...new Set(d.ranks.map(r => +r.level))].sort((a, b) => a - b);
@@ -39,7 +40,7 @@ const views = {
     return head("Hierarchy", "Each rank answers to the one above it.") + `<section class="band"><div class="wrap"><ol class="ladder">${levels.map((l, i) => {
       const rs = d.ranks.filter(r => +r.level === l), [c, t] = tone[Math.min(i, 8)].split("|");
       return `<li style="--l:${Math.min(i, 9)};--n:${rs.length};--c:${c};--t:${t}">${rs.map(r => `<article><h3>${esc(r.title)} <span class="style">${esc(r.style)}</span>${proposed(r)}</h3><p>${esc(r.duties)}</p><p class="by">${esc(r.who)}. Chosen by: ${esc(r.appointed)}.</p></article>`).join("")}</li>`;
-    }).join("")}</ol><p class="soft" style="margin-top:22px">Ranks marked Proposed await the Emperor's approval.</p></div></section>`;
+    }).join("")}</ol>${d.ranks.some(r => r.proposed) ? '<p class="soft" style="margin-top:22px">Ranks marked Proposed await the Emperor\'s approval.</p>' : ""}</div></section>`;
   },
   constitution(d) {
     const open = d.constitution.filter(a => !a.settled).length;
@@ -50,8 +51,8 @@ const views = {
   diplomacy(d) {
     return head("Diplomacy", "Where the Empire stands with the other nations of the server.") +
       d.alliances.map(a => `<section class="band night" style="padding-block:34px"><div class="wrap bloc"><div><h2 style="margin-bottom:8px">${esc(a.name)}</h2><p style="margin:0">${esc(a.note)}</p></div><div>Our standing<br><strong>${esc(a.standing)}</strong></div></div></section>`).join("") +
-      `<section class="band"><div class="wrap"><h2>Nations</h2><div class="nations">${d.nations.map(n => `<article>${src(n.flag) ? `<img class="fl" src="${esc(src(n.flag))}" alt="Flag of ${esc(n.name)}">` : ""}<h3>${esc(n.name)}</h3><div>Leader: ${esc(n.username || n.leader || "Unknown")}</div>${rel(n.relation)}${n.note ? `<p style="margin-top:8px">${esc(n.note)}</p>` : ""}</article>`).join("")}</div></div></section>
-      <section class="band stone"><div class="wrap"><h2>What each standing means</h2><dl>${[["Close Ally", "We fight, build and trade together."], ["Treaty Ally", "We are bound by a signed treaty."], ["UAR Member", "A member of the alliance we observe. No separate agreement yet."], ["Neutral", "No agreement and no quarrel."], ["Hostile State", "At war with us or a danger to our citizens."]].map(([k, t]) => `<dt>${rel(k).replace('class="rel" style="', 'class="rel" style="margin:0;')}</dt><dd style="align-self:center">${t}</dd>`).join("")}</dl></div></section>`;
+      `<section class="band"><div class="wrap"><h2>Nations</h2><div class="nations">${[...d.nations].sort((a, b) => standing(a) - standing(b)).map(n => `<article>${src(n.flag) ? `<img class="fl" src="${esc(src(n.flag))}" alt="Flag of ${esc(n.name)}">` : ""}<h3>${esc(n.name)}</h3><div>Leader: ${esc(n.username || n.leader || "Unknown")}</div>${rel(n.relation)}${n.note ? `<p style="margin-top:8px">${esc(n.note)}</p>` : ""}</article>`).join("")}</div></div></section>
+      <section class="band stone"><div class="wrap"><h2>What each standing means</h2><dl>${[["Strategic Partner", "Our closest bond, above every other ally."], ["Close Ally", "We fight, build and trade together."], ["Treaty Ally", "We are bound by a signed treaty."], ["Neutral", "No agreement and no quarrel."], ["Hostile State", "At war with us or a danger to our citizens."]].map(([k, t]) => `<dt>${rel(k).replace('class="rel" style="', 'class="rel" style="margin:0;')}</dt><dd style="align-self:center">${t}</dd>`).join("")}</dl></div></section>`;
   },
   map(d) {
     const used = [...new Set(d.map.plots.map(p => p.type))];
@@ -76,7 +77,7 @@ const views = {
     return head("Take a Glimpse of Our Capital", `Views of ${esc(d.site.capital)}, as its builders raise it.`) + `<section class="band"><div class="wrap gallery">${d.gallery.map((g, i) => `<figure>${src(g.image) ? `<button class="shot" data-shot="${i}" aria-label="Enlarge ${esc(g.title)}"><img src="${esc(src(g.image))}" alt="${esc(g.caption || g.title)}" loading="lazy"></button>` : `<div class="reserved">Frame reserved until it is built</div>`}<figcaption><h3>${esc(g.title)}</h3><span class="soft">${esc(g.caption)}</span></figcaption></figure>`).join("") || "<p>No pictures yet.</p>"}</div></section><dialog id="lightbox"><img alt=""><div><span></span><button data-close>Close</button></div></dialog>`;
   },
   server(d) {
-    const s = d.site, facts = [["Status", s.status], ["Version", s.version || "To be announced"], ["Our capital", s.capital]];
+    const s = d.site, facts = [["Status", s.status], ["Editions", s.editions || "To be announced"], ["Version", s.version || "To be announced"], ["Our capital", s.capital]];
     return head("Join the Empire", `Imperial Anatol plays on ${esc(s.serverName)}.`) + `<section class="band"><div class="wrap two"><div><h2>Server address</h2><div class="ip"><code id="ip">${esc(s.ip)}</code><button class="gold" data-copy="${esc(s.ip)}">Copy address</button></div>${prose(s.join)}${/^https:\/\//.test(s.discord || "") ? `<a class="btn" href="${esc(s.discord)}" rel="noopener">Open our Discord</a>` : ""}</div><div><h2>At a glance</h2><dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div></div></section>`;
   },
   missing: () => head("Page not found", "This record does not exist or has been withdrawn.") + `<section class="band"><div class="wrap"><a class="btn" href="#home">Return home</a></div></section>`

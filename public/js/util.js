@@ -6,7 +6,7 @@ export const previewImages = new Map();
 export const src = v => previewImages.get(v) || (/^(img|media)\/[\w.-]+$/.test(v || "") ? v : "");
 
 export const RELATIONS = {
-  "Close Ally": ["#1f7378", "#fff"], "Treaty Ally": ["#1e3f8a", "#fff"], "UAR Member": ["#fed83d", "#1d1d21"],
+  "Strategic Partner": ["#fed83d", "#1d1d21"], "Close Ally": ["#1f7378", "#fff"], "Treaty Ally": ["#1e3f8a", "#fff"],
   "Neutral": ["#c3c9c8", "#1d1d21"], "Hostile State": ["#a5342a", "#fff"]
 };
 export const PLOT_TYPES = { Government: "#fed83d", Homes: "#f08a4b", Trade: "#b45fd0", Farms: "#a6d84a", Defence: "#e0453a", Transport: "#4fd0dc", Landmark: "#ffffff" };
@@ -18,9 +18,10 @@ export function date(d) {
 export const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-"); };
 
 const validName = u => /^\w{2,16}$/.test(u || "");
-/** A player's face, looked up from their Java username. */
-export const face = u => validName(u)
-  ? `<img class="face" src="https://mc-heads.net/avatar/${u}/128" data-user="${u}" alt="Minecraft face of ${u}" width="128" height="128">`
+/** A player's face: the uploaded picture if there is one, otherwise looked up from the Java username. */
+export const face = ({ username: u, face: own }) => src(own)
+  ? `<img class="face" src="${esc(src(own))}" alt="Minecraft face of ${esc(u)}" width="128" height="128">`
+  : validName(u) ? `<img class="face" src="https://mc-heads.net/avatar/${u}/128" data-user="${u}" alt="Minecraft face of ${u}" width="128" height="128">`
   : `<img class="face" src="img/vacant.png" alt="" width="128" height="128">`;
 // If the face service is unreachable, try a copy stored with the site, then the blank face.
 addEventListener("error", e => {
