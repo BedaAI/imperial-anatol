@@ -73,7 +73,7 @@
    "title": "Emperor",
    "style": "Padishah",
    "who": "One seat, for the ruler of Anatol",
-   "duties": "Decides on war, alliances and expansion, and chooses the heir.",
+   "duties": "Decides on war, alliances and expansion, and chooses the heir. Has the final word on war.",
    "appointed": "The throne",
    "proposed": false
   },
@@ -154,7 +154,7 @@
    "title": "Citizen",
    "style": "Vatandaş",
    "who": "Every full member of the nation",
-   "duties": "Owns a plot, pays no taxes and can overrule the government by vote.",
+   "duties": "Owns a plot, pays no taxes and can overrule the government by vote, but never on war.",
    "appointed": "The Emperor or Grand Vizier, by invitation",
    "proposed": false
   },
@@ -177,12 +177,12 @@
   {
    "title": "The State",
    "settled": true,
-   "body": "Imperial Anatol is a monarchy advised by a council. The Emperor rules, the Council advises and can restrain the Emperor, and the citizens can overrule them both by vote."
+   "body": "Imperial Anatol is a monarchy advised by a council. The Emperor rules, the Council advises and can restrain the Emperor, and the citizens can overrule them both by vote, except on war and the choice of heir."
   },
   {
    "title": "The Emperor",
    "settled": true,
-   "body": "The Emperor is the head of the nation and decides on wars, alliances and major expansions.\n\nThe Emperor's decisions stand unless they are overruled by the Council under Article 5 or by the citizens under Article 13."
+   "body": "The Emperor is the head of the nation and decides on wars, alliances and major expansions.\n\nThe Emperor's word on war is final. Any other decision stands unless it is overruled by the Council under Article 5 or by the citizens under Article 13."
   },
   {
    "title": "The Grand Vizier",
@@ -202,7 +202,7 @@
   {
    "title": "Rights and Duties",
    "settled": true,
-   "body": "Every citizen has the right to:\n\n- own a plot\n- live free of taxes\n- receive a trial before being exiled for betrayal\n- vote to overrule the government\n- vote on changes to this constitution\n\nEvery citizen has the duty to:\n\n- respect the property and builds of others\n- keep the Empire's plans and defences secret\n- give notice before a long absence"
+   "body": "Every citizen has the right to:\n\n- own a plot\n- live free of taxes\n- receive a trial before being exiled for betrayal\n- vote to overrule the government, except on war and the choice of heir\n- vote on changes to this constitution\n\nEvery citizen has the duty to:\n\n- respect the property and builds of others\n- keep the Empire's plans and defences secret\n- give notice before a long absence"
   },
   {
    "title": "Land and Property",
@@ -222,7 +222,7 @@
   {
    "title": "War and Peace",
    "settled": true,
-   "body": "Imperial Anatol does not fight wars of conquest. It goes to war only to defend itself and its allies.\n\nOnly the Emperor may declare war or make peace. Every war and treaty is recorded in the War and Treaty Archive."
+   "body": "Imperial Anatol does not fight wars of conquest. It goes to war only to defend itself and its allies.\n\nOnly the Emperor may declare war or make peace. Neither the Council nor a vote of the citizens can overrule the Emperor on war. Every war and treaty is recorded in the War and Treaty Archive."
   },
   {
    "title": "Succession",
@@ -232,7 +232,7 @@
   {
    "title": "Citizen Votes and Amendment",
    "settled": true,
-   "body": "The citizens may overrule a decision of the Emperor or the Council when at least 60% of the votes cast are against it.\n\nThe Emperor may propose a change to this constitution after hearing the Council. The change becomes law when at least 60% of the votes cast approve it."
+   "body": "The citizens may overrule a decision of the Emperor or the Council when at least 60% of the votes cast are against it. They may never overrule the Emperor on war or on the choice of heir.\n\nThe Emperor may propose a change to this constitution after hearing the Council. The change becomes law when at least 60% of the votes cast approve it."
   }
  ],
  "alliances": [
