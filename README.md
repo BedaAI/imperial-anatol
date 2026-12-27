@@ -6,11 +6,13 @@ The government website of Imperial Anatol, a fictional Minecraft nation.
 
 You need a free Cloudflare account.
 
-1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Workers & Pages**, create an application and import this GitHub repository.
-2. Keep the project name `imperial-anatol`. Leave the build command empty and set the deploy command to `npx wrangler deploy`.
-3. Deploy. The site gets a free `workers.dev` address.
-4. In the project's **Settings**, under **Variables and Secrets**, add a **Secret** named `ADMIN_PASSWORD` with a password of at least 12 characters. Never put the password in this repository, because anyone can read it.
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Workers & Pages**, select **Create application**, then **GitHub**, and pick this repository.
+2. Keep the project name `imperial-anatol`. Leave the build command empty and keep the deploy command `npx wrangler deploy`.
+3. Select **Deploy** and wait for the build to succeed. The site gets a free `workers.dev` address.
+4. Reload the dashboard page. In the project's **Settings**, under **Variables and Secrets**, add `ADMIN_PASSWORD` for **Production** with **Secret** ticked. Use at least 12 characters. Never put the password in this repository, because anyone can read it.
 5. Open the site, go to **Staff sign-in** at the bottom, and sign in.
+
+If Cloudflare says the new version "does not export class 'Archive'", it is working from an old version of the project. Run the latest build again under **Deployments**, reload the page and add the password again. Do not add a delete-class migration: it would erase all saved content.
 
 Every push to `main` then updates the site. Content edited on the site is stored separately and is not overwritten.
 
