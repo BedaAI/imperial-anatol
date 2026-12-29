@@ -41,7 +41,10 @@ npm test
 | `public/` | The pages, styles, fonts and pictures |
 | `public/data/seed.json` | Starting content, written by `tools/seed.py` |
 | `src/worker.js` | Sign-in, saving and image storage |
-| `tools/make_art.py` | Draws the skyline, tiles and sample map |
+| `public/js/scene.js` | Everything that moves: the skyline, flags and walking figures |
+| `tools/make_art.py` | Draws the still skyline, tiles and sample map |
+| `tools/make_art2.py` | Draws the buildings, rooms, frames and seals |
+| `tools/make_layers.py` | Draws the moving skyline's layers and the top of the tower |
 
 ## Credits
 

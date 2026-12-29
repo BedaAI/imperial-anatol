@@ -3,12 +3,12 @@ import { esc, src, PLOT_TYPES } from "./util.js";
 const L = window.L;
 export const toLatLng = ([x, z]) => [-z, x];
 
-export function createMap(el, map) {
+export function createMap(el, map, room = {}) {
   const w = map.width * map.scale, h = map.height * map.scale;
   const bounds = L.latLngBounds(toLatLng([map.originX, map.originZ + h]), toLatLng([map.originX + w, map.originZ]));
-  const m = L.map(el, { crs: L.CRS.Simple, minZoom: -5, maxZoom: 5, zoomSnap: .25, attributionControl: false, maxBounds: bounds.pad(.4) });
+  const m = L.map(el, { crs: L.CRS.Simple, minZoom: -5, maxZoom: 5, zoomSnap: .25, attributionControl: false, maxBounds: bounds.pad(1) });
   L.imageOverlay(src(map.image), bounds).addTo(m);
-  m.fitBounds(bounds);
+  m.fitBounds(bounds, room);
   return m;
 }
 export function drawPlot(m, p, label = true) {
@@ -22,7 +22,8 @@ function area(pts) { let a = 0; pts.forEach(([x, z], i) => { const [u, v] = pts[
 /** The visitors' map: search, filter by type, and click a plot for its owner. */
 export function showMap(root, map) {
   const off = new Set(), shapes = new Map();
-  const m = createMap(root.querySelector("#map"), map);
+  const room = () => innerWidth > 860 ? { paddingTopLeft: [90, 24], paddingBottomRight: [394, 24] } : { padding: [12, 12] }; // leave space for the panel
+  const m = createMap(root.querySelector("#map"), map, room());
   const list = root.querySelector(".plots"), find = root.querySelector("#plot-search"), count = root.querySelector("#plot-count");
   const info = p => {
     const xs = p.points.map(q => q[0]), zs = p.points.map(q => q[1]), mid = a => Math.round((Math.min(...a) + Math.max(...a)) / 2);
@@ -38,7 +39,7 @@ export function showMap(root, map) {
     count.textContent = seen.length === 1 ? "1 place" : `${seen.length} places`;
   };
   find.addEventListener("input", render);
-  list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = shapes.get(b.dataset.id); m.fitBounds(s.getBounds().pad(1.2)); s.openPopup(); });
+  list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = shapes.get(b.dataset.id); m.fitBounds(s.getBounds().pad(1.2), room()); s.openPopup(); });
   root.querySelector(".types").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const t = b.dataset.type; off.has(t) ? off.delete(t) : off.add(t); b.setAttribute("aria-pressed", !off.has(t)); render(); });
   if (map.showCoords) {
     const c = L.control({ position: "bottomleft" }); c.onAdd = () => { const d = L.DomUtil.create("div", "coords"); d.textContent = "Move over the map"; m.on("mousemove", e => d.textContent = `X ${Math.floor(e.latlng.lng)}, Z ${Math.floor(-e.latlng.lat)}`); return d; }; c.addTo(m);

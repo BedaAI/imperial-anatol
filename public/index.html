@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Imperial Anatol</title>
-<meta name="claude:search" content="The government website of Imperial Anatol, a fictional Minecraft nation. Visitors read its leaders, ranks, constitution, diplomacy, news, war and treaty archive, and explore a clickable city map with plot owners. An admin page edits everything. Pixel-art Ottoman skyline, gold star banner and blue tilework.">
+<meta name="claude:search" content="The government website of Imperial Anatol, a fictional Minecraft nation. Visitors walk a pixel-art street into a throne room, a tower of ranks, a law book, waving flags, a city map, a news board, an archive and a gallery. The animated Ottoman skyline follows the time of day.">
 <meta name="description" content="The official seat of Imperial Anatol, a fictional nation on a Minecraft server.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The card shown when the link is sent in a chat. These addresses must be complete, so change them if the site moves. -->
@@ -27,20 +27,23 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="top">
-  <a class="brand" href="#home"><img src="img/flag.png" alt="" width="26" height="52"><span>Imperial Anatol</span></a>
-  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <canvas id="banner" width="24" height="44" aria-hidden="true"></canvas>
+  <a class="brand" href="#home">Imperial Anatol</a>
   <nav id="nav" aria-label="Main"></nav>
+  <button id="find" class="hbtn">Search <kbd>/</kbd></button>
+  <button id="menu" class="hbtn" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
-<div class="tiles" aria-hidden="true"></div>
-<main id="main" tabindex="-1"><p class="wrap loading">Opening the archive…</p></main>
-<div class="tiles" aria-hidden="true"></div>
+<main id="main" tabindex="-1"><p class="loading">Opening the gates…</p></main>
 <footer>
+  <div class="tiles" aria-hidden="true"></div>
   <div class="wrap foot">
-    <img src="img/flag.png" alt="Banner of Imperial Anatol: a gold four-pointed star on black" width="50" height="100">
+    <img src="img/flag.png" alt="Banner of Imperial Anatol: a gold four-pointed star on black" width="60" height="120">
     <div><p class="fname">Imperial Anatol</p><p>A fictional nation on a Minecraft server. Not connected to any real government, and not affiliated with Mojang or Microsoft.</p></div>
     <p><a href="#admin">Staff sign-in</a></p>
   </div>
 </footer>
+<dialog id="chat" aria-label="Search the Empire"><div id="hits" role="listbox" aria-label="Results"></div><div class="say"><span aria-hidden="true">&gt;</span><input id="q" type="text" autocomplete="off" placeholder="Search for a place, law, person or nation" aria-label="Search" aria-controls="hits"><button data-close>Close</button></div></dialog>
+<div id="toast" role="status"></div>
 <script src="vendor/leaflet.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>

@@ -1,5 +1,5 @@
 /* The staff editor. Each section is described by a list of fields, and one form builder draws them all. */
-import { state, load } from "./app.js";
+import { state, load, withPort } from "./app.js";
 import { esc, src, today, previewImages, RELATIONS, PLOT_TYPES } from "./util.js";
 import { createMap, drawPlot, toLatLng } from "./map.js";
 
@@ -23,7 +23,7 @@ const SECTIONS = {
   gallery: { name: "Our Capital", one: "picture", fresh: () => ({}), title: "title", sub: o => o.image ? "" : "No picture yet",
     fields: [F("title", "Title"), F("caption", "Caption"), F("image", "Picture", "image")] },
   map: { name: "Map" },
-  site: { name: "Site and server", fields: [F("notice", "Notice bar on the home page", "area", { hint: "Leave empty to hide it." }), F("capital", "Capital"), F("serverName", "Server name"), F("ip", "Server address"), F("status", "Server status"), F("editions", "Editions"), F("version", "Minecraft version"), F("discord", "Discord invite link"), F("join", "How to join", "area")] }
+  site: { name: "Site and server", fields: [F("notice", "Notice bar on the home page", "area", { hint: "Leave empty to hide it." }), F("capital", "Capital"), F("serverName", "Server name"), F("ip", "Server address"), F("port", "Bedrock port"), F("status", "Server status"), F("editions", "Editions"), F("version", "Minecraft version"), F("discord", "Discord invite link"), F("join", "How to join", "area")] }
 };
 
 let root, data, tab = "news", editing = null, note = "", bad = false, map = null, tool = null, picked = null;
@@ -37,7 +37,7 @@ async function call(path, options) {
 export async function openAdmin(el) {
   root = el; note = ""; editing = null; map = null;
   if (!state.live) { data = data || structuredClone(state.data); return draw(); }
-  try { data = await call("api/admin/content"); draw(); } catch (e) { e.status === 401 ? signIn() : signIn(e.message); }
+  try { data = withPort(await call("api/admin/content")); draw(); } catch (e) { e.status === 401 ? signIn() : signIn(e.message); }
 }
 function signIn(error = "") {
   root.innerHTML = `<div class="pagehead"><div class="wrap"><h1>Staff sign-in</h1><p>For the government of Imperial Anatol.</p></div></div><section class="band"><form class="wrap"><div class="form" style="max-width:420px">${error ? `<p class="msg bad" role="alert">${esc(error)}</p>` : ""}<label><span>Password</span><input id="password" type="password" autocomplete="current-password" required></label><div><button class="gold">Sign in</button></div></div></form></section>`;

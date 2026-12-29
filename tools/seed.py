@@ -6,7 +6,7 @@ def plot(i, name, type, owner, desc, *r, **k): return dict(id=f"p{i}", name=name
 seed = {
  "site": {
   "notice": "The server is resetting for a new season. The Empire is preparing its founding, and these records will fill in once the gates open.",
-  "capital": "Constantinople", "serverName": "Bartol SMP", "ip": "play.bartolsmp.net", "status": "Opening soon", "editions": "Java and Bedrock", "version": "", "discord": "",
+  "capital": "Constantinople", "serverName": "Bartol SMP", "ip": "play.bartolsmp.net", "status": "Opening soon", "editions": "Java and Bedrock", "port": "19132", "version": "", "discord": "",
   "join": "The new season has not opened yet. When it does, add this address to your Minecraft server list, join, and ask the Emperor or the Grand Vizier for an invitation. Citizenship is by invitation only."
  },
  "offices": [
